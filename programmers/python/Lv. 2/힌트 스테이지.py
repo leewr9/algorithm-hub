@@ -57,6 +57,29 @@ i+1 < hint[i][j] ≤ n (j>0)
 
 def solution(cost, hint):
     answer = 0
+    hints = [0] * len(cost)
+
+    def clear(round):
+        clear_cost = cost[round][min(hints[round], len(cost[round]) - 1)]
+        if round == len(cost) - 1:
+            return clear_cost
+
+        none_hint = clear(round + 1)
+        for h in hint[round][1:]:
+            hints[h - 1] += 1
+
+        use_hint = clear(round + 1) + hint[round][0]
+        for h in hint[round][1:]:
+            hints[h - 1] -= 1
+
+        return clear_cost + min(none_hint, use_hint)
+
+    answer = clear(0)
+    return answer
+
+
+def solution(cost, hint):
+    answer = 0
 
     def up(round, hints, c):
         if round == len(cost):
