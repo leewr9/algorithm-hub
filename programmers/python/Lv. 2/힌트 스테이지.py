@@ -1,5 +1,4 @@
 """
-
 문제 설명
 당신은 n개의 스테이지(1번 → n번)를 순서대로 모두 해결해야 합니다. 각 스테이지를 클리어 하기 위해서는 해결 비용이 들며, 힌트권을 많이 사용할수록 비용이 줄어듭니다.
 
@@ -81,7 +80,7 @@ def solution(cost, hint):
 def solution(cost, hint):
     answer = 0
 
-    def up(round, hints, c):
+    def clear(round, hints, c):
         if round == len(cost):
             return c
         hindex = hints[round] if hints[round] < len(cost[round]) else len(cost[round]) - 1
@@ -89,14 +88,14 @@ def solution(cost, hint):
         if round < len(hint):
             for h in hint[round][1:]:
                 hints[h - 1] += 1
-            use = up(round + 1, hints, c + hint[round][0])
+            use = clear(round + 1, hints, c + hint[round][0])
             for h in hint[round][1:]:
                 hints[h - 1] -= 1
-            notuse = up(round + 1, hints, c)
+            notuse = clear(round + 1, hints, c)
             return min(use, notuse)
         return c
 
-    answer = up(0, [0] * len(cost), 0)
+    answer = clear(0, [0] * len(cost), 0)
     return answer
 
 
