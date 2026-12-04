@@ -59,7 +59,7 @@ def solution(board):
 
 
 if __name__ == "__main__":
-    print(solution(["O.X", ".O.", "..X"]))
-    print(solution(["OOO", "...", "XXX"]))
-    print(solution(["...", ".X.", "..."]))
-    print(solution(["...", "...", "..."]))
+    solution(["O.X", ".O.", "..X"])
+    solution(["OOO", "...", "XXX"])
+    solution(["...", ".X.", "..."])
+    solution(["...", "...", "..."])
