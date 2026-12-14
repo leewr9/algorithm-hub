@@ -40,7 +40,12 @@ def solution(p):
                 if u[0] == "(":
                     return u + balanced(i + 1)
                 else:
-                    return "(" + balanced(i + 1) + ")" + u[1:-1].replace("(", "]").replace(")", "[")
+                    return (
+                        "("
+                        + balanced(i + 1)
+                        + ")"
+                        + u[1:-1].replace("(", "]").replace(")", "[")
+                    )
         return ""
 
     answer = balanced(0).replace("]", ")").replace("[", "(")

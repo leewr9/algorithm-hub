@@ -22,7 +22,9 @@ def solution(n, k):
         lines = 1
         for j in range(1, i):
             lines *= j
-        answer.append([nn for nn in range(1, n + 1) if nn not in answer][(k - 1) // lines])
+        answer.append(
+            [nn for nn in range(1, n + 1) if nn not in answer][(k - 1) // lines]
+        )
         k = k % lines
     return answer
 

@@ -23,6 +23,7 @@ musicinfos는 100개 이하의 곡 정보를 담고 있는 배열로, 각각의 
 조건과 일치하는 음악 제목을 출력한다.
 """
 
+
 def solution(m, musicinfos):
     answer = "(None)"
     length = 0
@@ -56,5 +57,7 @@ def solution(m, musicinfos):
 
 if __name__ == "__main__":
     solution("ABCDEFG", ["12:00,12:14,HELLO,CDEFGAB", "13:00,13:05,WORLD,ABCDEF"])
-    solution("CC#BCC#BCC#BCC#B", ["03:00,03:30,FOO,CC#B", "04:00,04:08,BAR,CC#BCC#BCC#B"])
+    solution(
+        "CC#BCC#BCC#BCC#B", ["03:00,03:30,FOO,CC#B", "04:00,04:08,BAR,CC#BCC#BCC#B"]
+    )
     solution("ABC", ["12:00,12:14,HELLO,C#DEFGAB", "13:00,13:05,WORLD,ABCDEF"])

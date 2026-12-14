@@ -56,7 +56,9 @@ def solution(info, query):
     for i in info:
         infos = i.split(" ")
         language, position, career, soul_food, score = infos
-        counts.setdefault(f"{language} {position} {career} {soul_food}", []).append(int(score))
+        counts.setdefault(f"{language} {position} {career} {soul_food}", []).append(
+            int(score)
+        )
         counts.setdefault(f"{language} {position} {career} -", []).append(int(score))
         counts.setdefault(f"{language} {position} - {soul_food}", []).append(int(score))
         counts.setdefault(f"{language} {position} - -", []).append(int(score))

@@ -51,7 +51,11 @@ def solution(picks, minerals):
         for i in range(3):
             if picks[i] > 0:
                 picks[i] -= 1
-                mining(index + 5, energy + sum(energies[i][minerals[j]] for j in range(index, stop)), picks)
+                mining(
+                    index + 5,
+                    energy + sum(energies[i][minerals[j]] for j in range(index, stop)),
+                    picks,
+                )
                 picks[i] += 1
 
         return energy
@@ -61,7 +65,23 @@ def solution(picks, minerals):
 
 
 if __name__ == "__main__":
-    solution([1, 3, 2], ["diamond", "diamond", "diamond", "iron", "iron", "diamond", "iron", "stone"])
     solution(
-        [0, 1, 1], ["diamond", "diamond", "diamond", "diamond", "diamond", "iron", "iron", "iron", "iron", "iron", "diamond"]
+        [1, 3, 2],
+        ["diamond", "diamond", "diamond", "iron", "iron", "diamond", "iron", "stone"],
+    )
+    solution(
+        [0, 1, 1],
+        [
+            "diamond",
+            "diamond",
+            "diamond",
+            "diamond",
+            "diamond",
+            "iron",
+            "iron",
+            "iron",
+            "iron",
+            "iron",
+            "diamond",
+        ],
     )

@@ -53,7 +53,11 @@ def solution(land):
                     ys.add(y)
                     oil += 1
                     for nx, ny in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]:
-                        if 0 <= nx < len(land) and 0 <= ny < len(land[0]) and land[nx][ny] == 1:
+                        if (
+                            0 <= nx < len(land)
+                            and 0 <= ny < len(land[0])
+                            and land[nx][ny] == 1
+                        ):
                             driling.append([nx, ny])
                 for y in ys:
                     answer[y] += oil

@@ -23,7 +23,11 @@ def solution(mats, park):
     for mat in mats:
         for i in range(len(park) - mat + 1):
             for j in range(len(park[0]) - mat + 1):
-                if all(park[x][y] == "-1" for x in range(i, i + mat) for y in range(j, j + mat)):
+                if all(
+                    park[x][y] == "-1"
+                    for x in range(i, i + mat)
+                    for y in range(j, j + mat)
+                ):
                     return mat
     return answer
 

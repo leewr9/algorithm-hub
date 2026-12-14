@@ -51,7 +51,10 @@ def solution(n, info):
                 else:
                     score -= 10 - i
 
-            if score > 0 and (score > answer[0] or (score == answer[0] and ryan_info[::-1] > answer[1][::-1])):
+            if score > 0 and (
+                score > answer[0]
+                or (score == answer[0] and ryan_info[::-1] > answer[1][::-1])
+            ):
                 answer[0] = score
                 answer[1] = ryan_info[:]
             return
