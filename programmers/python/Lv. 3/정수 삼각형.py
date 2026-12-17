@@ -23,6 +23,7 @@ def solution(triangle):
                 triangle[i - 1][j] if j < len(triangle[i - 1]) else 0,
             )
             answer = max(answer, triangle[i][j])
+        print(triangle[i])
     return answer
 
 
